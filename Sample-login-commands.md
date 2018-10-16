@@ -73,3 +73,30 @@ myIdToken.payload.email
 > myIdToken.payload.email
 ```
 Output of the last command will be `"douglasnaphas@gmail.com"`.
+
+# Interaction when no one is logged in
+```javascript
+var script = document.createElement('script'); script.type = 'text/javascript'; script.src = './amazon-cognito-auth.min.js'; document.head.appendChild(script);
+<script type="text/javascript" src="./amazon-cognito-auth.min.js">
+var authData = { ClientId : '6ktt0mtpks03r8sfticc3h1o6', 
+                AppWebDomain : 'madliberationfederated.auth.us-east-1.amazoncognito.com',
+	TokenScopesArray : ['email'],
+	RedirectUriSignIn : 'https://madliberationgame.com/pick-script.html',
+	RedirectUriSignOut : 'https://madliberationgame.com/logout.html',
+                UserPoolId : 'us-east-1_Yn89yKizn'};
+undefined
+var auth = new AmazonCognitoIdentity.CognitoAuth(authData);
+undefined
+auth.userhandler = {onSuccess: function(result) {console.log("Sign in success");},onFailure: function(err) {console.log("Sign in error: " + err);}};
+Object { onSuccess: onSuccess(), onFailure: onFailure() }
+var curUrl = window.location.href;
+undefined
+var parsedResponse = auth.parseCognitoWebResponse(curUrl);
+undefined
+var myIdToken = new AmazonCognitoIdentity.CognitoIdToken(auth.signInUserSession.idToken.jwtToken);
+undefined
+myIdToken
+Object { jwtToken: "", payload: {} }
+myIdToken.payload
+Object {  }
+```
