@@ -100,3 +100,42 @@ Object { jwtToken: "", payload: {} }
 myIdToken.payload
 Object {  }
 ```
+
+# Interaction right after successful login
+When a just-issued JWT is in the URL after redirect from Cognito.
+```javascript
+var script = document.createElement('script'); script.type = 'text/javascript'; script.src = './amazon-cognito-auth.min.js'; document.head.appendChild(script);
+
+<script type=​"text/​javascript" src=​"./​amazon-cognito-auth.min.js">​</script>​
+var authData = { ClientId : '6ktt0mtpks03r8sfticc3h1o6', 
+                AppWebDomain : 'madliberationfederated.auth.us-east-1.amazoncognito.com',
+	TokenScopesArray : ['email'],
+	RedirectUriSignIn : 'https://madliberationgame.com/pick-script.html',
+	RedirectUriSignOut : 'https://madliberationgame.com/logout.html',
+                UserPoolId : 'us-east-1_Yn89yKizn'};
+undefined
+var auth = new AmazonCognitoIdentity.CognitoAuth(authData);
+undefined
+auth.userhandler = {onSuccess: function(result) {console.log("Sign in success");},onFailure: function(err) {console.log("Sign in error: " + err);}};
+
+{onSuccess: ƒ, onFailure: ƒ}
+var curUrl = window.location.href;
+
+undefined
+var parsedResponse = auth.parseCognitoWebResponse(curUrl);
+
+VM90:1 Sign in success
+undefined
+var myIdToken = new AmazonCognitoIdentity.CognitoIdToken(auth.signInUserSession.idToken.jwtToken);
+
+undefined
+myIdToken
+
+e {jwtToken: "eyJraWQiOiJvUnFkdDJndHg4YnJFOXBZN3JkRUpqdlVqa1M4b0…cyB1vaIKqHIn52t4BCJrIfiltgbdwFqLWEi82RYhQ2WzAMCRA", payload: {…}}
+myIdToken.payload
+
+{at_hash: "AM0py_r9HrtwWKQYDj4idw", sub: "cf2d00dd-94e1-43e4-91d7-9f1ffc19634c", cognito:groups: Array(1), iss: "https://cognito-idp.us-east-1.amazonaws.com/us-east-1_Yn89yKizn", cognito:username: "Google_108018524039397692607", …}
+myIdToken.payload.email
+
+"douglasnaphas@gmail.com"
+```
