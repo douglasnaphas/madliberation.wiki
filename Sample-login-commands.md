@@ -1,3 +1,5 @@
+This interaction worked for login.
+
 ```javascript
 authData
 VM54:1 Uncaught ReferenceError: authData is not defined
@@ -54,3 +56,20 @@ e {jwtToken: "eyJraWQiOiJvUnFkdDJndHg4YnJFOXBZN3JkRUpqdlVqa1M4b0…ysO_8uMlohVN
 myIdToken.payload.email
 "douglasnaphas@gmail.com"
 ```
+
+# Minimal set of commands
+```javascript
+> var authData = { ClientId : '6ktt0mtpks03r8sfticc3h1o6', 
+                AppWebDomain : 'madliberationfederated.auth.us-east-1.amazoncognito.com',
+	TokenScopesArray : ['email'],
+	RedirectUriSignIn : 'https://madliberationgame.com/pick-script.html',
+	RedirectUriSignOut : 'https://madliberationgame.com/logout.html',
+                UserPoolId : 'us-east-1_Yn89yKizn'};
+> var auth = new AmazonCognitoIdentity.CognitoAuth(authData);
+> auth.userhandler = {onSuccess: function(result) {console.log("Sign in success");},onFailure: function(err) {console.log("Sign in error: " + err);}};
+> var curUrl = window.location.href;
+> var parsedResponse = auth.parseCognitoWebResponse(curUrl);
+> var myIdToken = new AmazonCognitoIdentity.CognitoIdToken(auth.signInUserSession.idToken.jwtToken);
+> myIdToken.payload.email
+```
+Output of the last command will be `"douglasnaphas@gmail.com"`.
