@@ -19,4 +19,4 @@ There is a global secondary index script_index, a number, that:
 
 ## Implementation status
 
-Storage of scripts and libs in the table, and the GSI, are not implemented yet.
+This document describes the schema as it will eventually be.
