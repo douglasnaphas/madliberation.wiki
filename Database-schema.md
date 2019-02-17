@@ -16,7 +16,7 @@ The primary key is room_code|lib_id.
 ### Partition key: room_code
 room_code is the partition key. It is six capital letters.
 
-For participants and libs, room_code gives the associated seder. For scripts, room_code is a unique identifier that must be different for each script.
+For participants and libs, room_code gives the associated seder. For scripts, room_code is a unique identifier starting with AAA that must be different for each script.
 
 ### Sort key: lib_id
 lib_id is the sort key.
