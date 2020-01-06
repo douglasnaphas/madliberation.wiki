@@ -139,3 +139,6 @@ myIdToken.payload.email
 
 "douglasnaphas@gmail.com"
 ```
+
+# Amazon Cognito Auth Repo
+The above uses [this repo](https://github.com/aws/amazon-cognito-auth-js).
